@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes from Mekarwangi Village, Sindangkerta — Travel Blog</title>
+  <meta name="description" content="A non-commercial travel blog about Mekarwangi Village, Sindangkerta, West Bandung Regency: highland farming, village life, and nature." />
+  <style>
+    :root {
+      --forest: #1f4d36;
+      --sage: #4b7c59;
+      --cream: #f7f5ef;
+      --ink: #1b241f;
+      --muted: #55625a;
+      --gold: #c98a2e;
+      --card: #ffffff;
+      --border: #dfe5de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 239, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--forest);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--forest); }
+    .btn {
+      display: inline-block;
+      background: var(--forest);
+      color: #fff;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--sage); }
+    .btn-outline {
+      background: transparent;
+      color: var(--forest);
+      border: 1px solid var(--forest);
+    }
+    .btn-outline:hover { background: var(--forest); color: #fff; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+    .hero {
+      background: linear-gradient(rgba(31, 77, 54, 0.6), rgba(31, 77, 54, 0.8)), url('URL_FOTO_ANDA_DI_SINI') center/cover no-repeat;
+      color: #fff;
+      border-radius: 16px;
+      padding: 5rem 2rem;
+      min-height: 450px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+    .hero p { max-width: 750px; margin: 0 auto 1.5rem auto; font-size: 1.15rem; text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
+    .hero .btn-outline { color: #fff; border-color: rgba(255,255,255,0.8); }
+    .hero .btn-outline:hover { background: #fff; color: var(--forest); }
+    h2 { font-size: 1.6rem; color: var(--forest); margin-bottom: 0.5rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; font-size: 1.05rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--forest); }
+    .post-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .article-list article { margin-bottom: 2rem; }
+    .article-list h3 { margin-bottom: 1rem; font-size: 1.8rem; color: var(--forest); }
+    .article-content p { margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .article-content h4 { margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--forest); font-size: 1.2rem; }
+    .article-content ul { margin-left: 1.5rem; margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .article-content li { margin-bottom: 0.5rem; }
+    .disclaimer {
+      background: #fff8e6;
+      border: 1px solid #f0d9a8;
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      color: #5c4a1f;
+    }
+    .disclaimer h3 { color: #7a5b13; margin-bottom: 0.5rem; }
+    .privacy {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .privacy h3 { color: var(--forest); margin-bottom: 0.5rem; }
+    .privacy ul { padding-left: 1.25rem; margin-top: 0.5rem; }
+    .privacy li { margin-bottom: 0.5rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--forest); text-decoration: none; font-weight: 600; }
+    .wa-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 650px;
+    }
+    .wa-box p { margin-bottom: 1rem; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="#beranda" class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="13" fill="#1f4d36"/>
+          <path d="M5 19L11.5 10L16.5 17L19.5 13L23.5 19H5Z" fill="#c98a2e"/>
+        </svg>
+        <span>Mekarwangi Notes</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tentang">About the Village</a>
+        <a href="#artikel">Travel Guide</a>
+        <a href="#galeri">Gallery</a>
+        <a href="#kontak">Contact</a>
+        <a href="#privasi">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="beranda" class="container">
+      <div class="hero">
+        <h1>Notes from Mekarwangi, Sindangkerta</h1>
+        <p>A non-commercial information blog about Mekarwangi Village, Sindangkerta District, West Bandung Regency — highland farming, community life, and nature.</p>
+        <div class="hero-actions">
+          <a href="#artikel" class="btn">Read the Guide</a>
+          <a href="#tentang" class="btn btn-outline">About the Village</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG DESA -->
+    <section id="tentang" class="container">
+      <h2>About Mekarwangi Village</h2>
+      <p class="sub">A brief profile of the village at the foot of the Sindangkerta highlands, West Bandung Regency.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Geographic Location</h3>
+          <p>Mekarwangi Village is located in Sindangkerta District, West Bandung Regency, West Java. Cool air with hilly landscapes and community gardens.</p>
+        </article>
+        <article class="card">
+          <h3>Community Life</h3>
+          <p>Most residents work as farmers and gardeners. Village life is closely tied to mutual cooperation traditions and harvest seasons.</p>
+        </article>
+        <article class="card">
+          <h3>Natural Potential</h3>
+          <p>Coffee and tea gardens, highland vegetables, and forest honey from the surrounding area are part of the village landscape.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ARTIKEL BLOG -->
+    <section id="artikel" class="container">
+      <h2>Travel Guide</h2>
+      <p class="sub">Informative content, not commercial promotion.</p>
+      
+      <div class="article-list">
+        <article class="card">
+          <div class="post-meta">Travel Guide · 2026</div>
+          <h3>Mekarwangi: A Cool Highland Village Just Beyond Ciwidey</h3>
+          <div class="article-content">
+            <p>Most visitors to Bandung head north to Lembang or south to Ciwidey. Far fewer continue past the Ciwidey town square into Sindangkerta, a quiet district in West Bandung Regency where the roads wind through hills and village life still moves at its own pace. Mekarwangi is one of its most promising corners, and it deserves a place on your Bandung Raya itinerary.</p>
+            
+            <h4>Getting there</h4>
+            <p>The route is simple. From Bandung, head out through Kopo toward Soreang, continue to Ciwidey and pass the Alun-alun Ciwidey, then keep going until you reach Mekarwangi Village in Sindangkerta. The best news: the road was recently repaired in early 2026, so the drive is smooth and comfortable. The best travel time from Bandung is at 6.00 am.</p>
+
+            <h4>A village in the highlands</h4>
+            <p>Mekarwangi is a hilly area with around 7,180 residents, so it feels like a close-knit community rather than a tourist stop. A vast green tea plantation surrounded by pine tree forest are really calming and very relaxing.</p>
+
+            <h4>Why it has real potential</h4>
+            <p>Researchers have pointed to Mekarwangi's potential as a thematic tourism village. The surrounding area already has its own local draws too. Nearby, D'Bee's Lestari Apiari in Kampung Cieter shows how a village product like honey can become something worth traveling for. Mekarwangi shares that quiet promise: natural scenery, a rural rhythm, and stories that have not yet been told online.</p>
+
+            <h4>The best time to visit</h4>
+            <p>Come in the dry season, and come early in the morning. At that hour the mountain air is cool and fresh, the atmosphere is calm, and there is no traffic haze, which makes a morning here a refreshing break from city life. Weekends and weekdays are equally good, so you can plan around your own schedule.</p>
+
+            <h4>What to look for</h4>
+            <ul>
+              <li>Tea plantation</li>
+              <li>Coffee plantation</li>
+              <li>D'Bees Lestari Apiari</li>
+              <li>Hillside views and farmland in the morning light</li>
+              <li>Daily village life: farmers at work, small warungs, local snacks</li>
+              <li>Best spots for photos at sunrise</li>
+            </ul>
+
+            <h4>Tips for visitors</h4>
+            <ul>
+              <li><strong>Bring:</strong> a light jacket and comfortable shoes for village paths</li>
+              <li><strong>Be a good guest:</strong> greet people, ask before photographing residents, and take your trash with you</li>
+            </ul>
+
+            <h4>Final thoughts</h4>
+            <p>Mekarwangi is not polished or crowded, and that is exactly its charm. For travelers who want to see how a Sundanese highland village really lives, it offers something the famous spots can no longer give: space, clean air, and a story still being written.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri" class="container">
+      <h2>Gallery</h2>
+      <p class="sub">Visual documentation of Mekarwangi Village. All photos are owned or licensed.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Coffee Garden</h3>
+          <p>Photo of a community coffee garden during harvest season.</p>
+        </article>
+        <article class="card">
+          <h3>Tea Garden</h3>
+          <p>Tea plantation in the morning.</p>
+        </article>
+        <article class="card">
+          <h3>Highland Vegetables</h3>
+          <p>Vegetable produce from community farmland.</p>
+        </article>
+        <article class="card">
+          <h3>Forest Honey</h3>
+          <p>Honey from the forest area around the village.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- KONTAK (informasi, bukan reservasi) -->
+    <section id="kontak" class="container">
+      <h2>Information Contact</h2>
+      <p class="sub">For questions about Mekarwangi Village, please contact the information contact below.</p>
+      <div class="wa-box">
+        <p><strong>Important:</strong> This contact is only for information about the village. This site does not provide reservation, accommodation, or tour guiding services.</p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/6281315617807" target="_blank" rel="noopener">+62 813-1561-7807</a></p>
+        <p><strong>Location:</strong> Mekarwangi Village, Sindangkerta District, West Bandung Regency, West Java.</p>
+      </div>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section id="disclaimer" class="container">
+      <div class="disclaimer">
+        <h3>Disclaimer</h3>
+        <p>This site is a non-commercial personal information blog about Mekarwangi Village. We do not provide accommodation, tour guiding, reservation, or any transaction. All information is for reference only. For official information about the village, please contact the local village office.</p>
+      </div>
+    </section>
+
+    <!-- KEBIJAKAN PRIVASI -->
+    <section id="privasi" class="container">
+      <div class="privacy">
+        <h3>Privacy Policy</h3>
+        <p>This site has no registration or booking forms. If you contact us via WhatsApp, the following data processing terms apply:</p>
+        <ul>
+          <li><strong>Data collected:</strong> name and WhatsApp number you voluntarily send.</li>
+          <li><strong>Purpose:</strong> only to reply to information questions about Mekarwangi Village.</li>
+          <li><strong>Retention period:</strong> maximum 12 months from the last conversation.</li>
+          <li><strong>Your rights:</strong> You may request data deletion at any time via the WhatsApp contact listed.</li>
+          <li><strong>Third parties:</strong> We do not share your data with third parties.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mekarwangi Notes — a non-commercial information blog about Mekarwangi Village, Sindangkerta, West Bandung Regency.</p>
+    <p style="margin-top:0.5rem;"><a href="#disclaimer">Disclaimer</a> · <a href="#privasi">Privacy Policy</a></p>
+  </footer>
+</body>
+</html>
